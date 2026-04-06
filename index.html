@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Matters — Global Mental Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1410;
+      --paper: #f5f0e8;
+      --sage: #7a9e7e;
+      --clay: #b5785a;
+      --mist: #d6cfc4;
+      --warm-white: #faf7f2;
+      --accent: #4a7c6f;
+      --soft-red: #c9736a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 3rem;
+      background: rgba(245,240,232,0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--sage); }
+
+    nav ul { display: flex; gap: 2.5rem; list-style: none; }
+    nav a { text-decoration: none; color: var(--ink); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; transition: opacity 0.2s; }
+    nav a:hover { opacity: 1; }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 5rem;
+      overflow: hidden;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 5rem;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage); margin-bottom: 1.6rem; }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 6vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 1.8rem;
+    }
+
+    h1 em { font-style: italic; color: var(--clay); }
+
+    .hero-sub { font-size: 1.05rem; line-height: 1.75; opacity: 0.7; max-width: 42ch; margin-bottom: 2.8rem; }
+
+    .hero-cta { display: inline-flex; gap: 1rem; align-items: center; }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      background: var(--ink);
+      color: var(--warm-white);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.25s;
+    }
+
+    .btn-ghost:hover { background: var(--ink); color: var(--warm-white); }
+
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(122,158,126,0.25) 0%, transparent 65%),
+                  radial-gradient(ellipse at 80% 20%, rgba(181,120,90,0.15) 0%, transparent 55%);
+    }
+
+    .hero-circles { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(122,158,126,0.3);
+      animation: breathe 6s ease-in-out infinite;
+    }
+
+    .circle:nth-child(1) { width: 200px; height: 200px; }
+    .circle:nth-child(2) { width: 340px; height: 340px; animation-delay: 0.8s; border-color: rgba(181,120,90,0.2); }
+    .circle:nth-child(3) { width: 480px; height: 480px; animation-delay: 1.6s; }
+    .circle:nth-child(4) { width: 620px; height: 620px; animation-delay: 2.4s; border-color: rgba(181,120,90,0.12); }
+
+    .hero-stat-card {
+      position: absolute;
+      background: var(--warm-white);
+      border: 1px solid var(--mist);
+      padding: 1.4rem 1.8rem;
+      animation: floatCard 5s ease-in-out infinite;
+    }
+
+    .hero-stat-card:nth-child(2) { bottom: 22%; left: 8%; animation-delay: 0.5s; }
+    .hero-stat-card:nth-child(3) { top: 20%; right: 8%; animation-delay: 1.5s; }
+
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; color: var(--sage); display: block; }
+    .stat-label { font-size: 0.75rem; letter-spacing: 0.08em; opacity: 0.6; }
+
+    .stats-band {
+      background: var(--ink);
+      color: var(--warm-white);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-item {
+      padding: 3.5rem 2rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .stat-item.visible { opacity: 1; transform: translateY(0); }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-item .big { font-family: 'Cormorant Garamond', serif; font-size: 3.8rem; font-weight: 300; color: var(--sage); display: block; line-height: 1; }
+    .stat-item .desc { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; margin-top: 0.6rem; }
+
+    section { padding: 7rem 5rem; }
+
+    .section-eyebrow { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--clay); margin-bottom: 1rem; }
+
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.6rem; }
+    h2 em { font-style: italic; color: var(--sage); }
+
+    .crisis { background: var(--paper); }
+
+    .crisis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3.5rem; }
+    .crisis-text p { font-size: 1rem; line-height: 1.8; opacity: 0.72; margin-bottom: 1.2rem; }
+
+    .crisis-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .crisis-card {
+      border: 1px solid var(--mist);
+      padding: 1.8rem 2rem;
+      background: var(--warm-white);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .crisis-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--sage); }
+    .crisis-card:nth-child(2)::before { background: var(--clay); }
+    .crisis-card:nth-child(3)::before { background: var(--accent); }
+    .crisis-card:hover { transform: translateX(6px); box-shadow: -6px 0 20px rgba(0,0,0,0.06); }
+
+    .crisis-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .crisis-card p { font-size: 0.88rem; line-height: 1.7; opacity: 0.65; }
+
+    .vulnerable { background: var(--warm-white); }
+
+    .vulnerable-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+
+    .vuln-card {
+      padding: 2.5rem 1.8rem;
+      background: var(--paper);
+      border: 1px solid var(--mist);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(25px);
+      transition: all 0.5s ease;
+    }
+
+    .vuln-card.visible { opacity: 1; transform: translateY(0); }
+    .vuln-card:hover { background: var(--ink); color: var(--warm-white); }
+    .vuln-card:hover .vuln-icon { filter: invert(1); }
+    .vuln-card:hover p { opacity: 0.6; }
+
+    .vuln-icon { width: 48px; height: 48px; margin: 0 auto 1.2rem; display: block; }
+
+    .vuln-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .vuln-card p { font-size: 0.83rem; line-height: 1.65; opacity: 0.65; }
+
+    .gap-section { background: var(--ink); color: var(--warm-white); }
+    .gap-section h2 { color: var(--warm-white); }
+    .gap-section .section-eyebrow { color: var(--warm-white); opacity: 0.5; }
+
+    .gap-bars { margin-top: 3.5rem; display: flex; flex-direction: column; gap: 2rem; }
+    .bar-row { display: grid; grid-template-columns: 200px 1fr 60px; align-items: center; gap: 1.5rem; }
+    .bar-label { font-size: 0.85rem; opacity: 0.7; text-align: right; }
+    .bar-track { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; width: 0; transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .bar-fill.sage { background: var(--sage); }
+    .bar-fill.clay { background: var(--clay); }
+    .bar-fill.mist { background: rgba(214,207,196,0.6); }
+    .bar-fill.red { background: var(--soft-red); }
+    .bar-pct { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; color: var(--sage); }
+    .bar-pct.clay { color: var(--clay); }
+    .bar-pct.red { color: var(--soft-red); }
+
+    .solutions { background: var(--paper); }
+
+    .solutions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
+
+    .sol-card {
+      padding: 2.8rem 2.2rem;
+      background: var(--warm-white);
+      border: 1px solid var(--mist);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+
+    .sol-card.visible { opacity: 1; transform: translateY(0); }
+
+    .sol-num { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 300; color: var(--mist); line-height: 1; margin-bottom: 1rem; }
+    .sol-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .sol-card p { font-size: 0.88rem; line-height: 1.7; opacity: 0.65; }
+
+    .quote-section { background: var(--sage); color: var(--warm-white); text-align: center; padding: 6rem 8rem; }
+    .quote-section blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 3rem); font-style: italic; font-weight: 300; line-height: 1.4; max-width: 800px; margin: 0 auto 2rem; }
+    .quote-attr { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.65; }
+
+    .action { background: var(--warm-white); }
+
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3.5rem; }
+
+    .action-item { display: flex; gap: 1.5rem; padding: 2rem; border: 1px solid var(--mist); background: var(--paper); transition: transform 0.25s; }
+    .action-item:hover { transform: translateY(-4px); }
+
+    .action-icon-wrap { width: 44px; height: 44px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 1.2rem; }
+    .action-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .action-item p { font-size: 0.85rem; line-height: 1.65; opacity: 0.65; }
+
+    .helpline-banner { background: var(--soft-red); color: white; text-align: center; padding: 2.5rem 3rem; }
+    .helpline-banner p { font-size: 0.9rem; line-height: 1.8; opacity: 0.92; max-width: 700px; margin: 0 auto; }
+    .helpline-banner strong { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; display: block; font-weight: 600; margin-bottom: 0.4rem; }
+
+    footer { background: var(--ink); color: var(--warm-white); padding: 4rem 5rem 2.5rem; }
+
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 3rem; margin-bottom: 2rem; }
+    .footer-brand .logo { color: var(--warm-white); font-size: 1.6rem; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.75; opacity: 0.45; margin-top: 1rem; }
+
+    footer h4 { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.4; margin-bottom: 1.2rem; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 0.65rem; }
+    footer ul a { text-decoration: none; color: var(--warm-white); font-size: 0.85rem; opacity: 0.55; transition: opacity 0.2s; }
+    footer ul a:hover { opacity: 1; }
+
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; opacity: 0.3; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.04); opacity: 1; } }
+    @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav ul { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { height: 300px; }
+      .hero-text { padding: 2rem 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      .crisis-grid, .action-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .vulnerable-grid { grid-template-columns: 1fr 1fr; }
+      .solutions-grid { grid-template-columns: 1fr; }
+      .stats-band { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 120px 1fr 50px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .quote-section { padding: 4rem 2rem; }
+      h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">Mind<span>Matters</span></a>
+    <ul>
+      <li><a href="#crisis">The Crisis</a></li>
+      <li><a href="#vulnerable">Who's at Risk</a></li>
+      <li><a href="#gap">Treatment Gap</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#act">Take Action</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">A Global Conversation</p>
+      <h1>Mental Health<br/><em>Matters</em><br/>for Everyone</h1>
+      <p class="hero-sub">970 million people live with a mental health disorder. The gap between need and care has never been wider — or more urgent to close.</p>
+      <div class="hero-cta">
+        <a href="#crisis" class="btn-primary">Explore the Crisis</a>
+        <a href="#act" class="btn-ghost">Take Action</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+      </div>
+      <div class="hero-stat-card">
+        <span class="stat-num">1 in 8</span>
+        <span class="stat-label">People worldwide</span>
+      </div>
+      <div class="hero-stat-card">
+        <span class="stat-num">700K</span>
+        <span class="stat-label">Lives lost to suicide yearly</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-band">
+    <div class="stat-item"><span class="big">970M</span><span class="desc">People living with a disorder</span></div>
+    <div class="stat-item"><span class="big">13%</span><span class="desc">Of the global disease burden</span></div>
+    <div class="stat-item"><span class="big">75%</span><span class="desc">Untreated in low-income nations</span></div>
+    <div class="stat-item"><span class="big">20yr</span><span class="desc">Average delay to treatment</span></div>
+  </div>
+
+  <section class="crisis" id="crisis">
+    <p class="section-eyebrow">Understanding the Scale</p>
+    <h2>A crisis hiding in<br/><em>plain sight</em></h2>
+    <div class="crisis-grid">
+      <div class="crisis-text">
+        <p>Mental health disorders affect people of every age, background, and nation. Yet they remain deeply stigmatized, chronically underfunded, and systematically underserved — a silent pandemic running parallel to every other crisis we face.</p>
+        <p>The COVID-19 pandemic alone caused a 25% spike in anxiety and depression globally in a single year, straining already fragile systems beyond capacity.</p>
+        <p>Modern stressors — social media, economic inequality, climate anxiety, political instability, and urbanization — are compounding rates at a pace that healthcare systems were not built to absorb.</p>
+        <p>Despite this, less than 2% of health budgets in most countries are directed toward mental health. The result is a treatment gap that costs trillions in lost productivity — and countless lives.</p>
+      </div>
+      <div class="crisis-cards">
+        <div class="crisis-card">
+          <h3>The Depression Burden</h3>
+          <p>Depression is a leading cause of disability worldwide, affecting over 280 million people. It is highly treatable, yet fewer than half of those affected receive any care.</p>
+        </div>
+        <div class="crisis-card">
+          <h3>Suicide — A Preventable Tragedy</h3>
+          <p>Over 700,000 people die by suicide annually — surpassing deaths from war, homicide, and most natural disasters. 77% of these deaths occur in low- and middle-income countries.</p>
+        </div>
+        <div class="crisis-card">
+          <h3>Youth at the Breaking Point</h3>
+          <p>50% of all mental health conditions begin before age 14. Globally, suicide is the fourth leading cause of death among 15–29-year-olds. We are failing the next generation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vulnerable" id="vulnerable">
+    <p class="section-eyebrow">Who Bears the Most</p>
+    <h2>Vulnerability is not<br/><em>equal</em></h2>
+    <div class="vulnerable-grid">
+      <div class="vuln-card">
+        <svg class="vuln-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="16" r="8" stroke="#7a9e7e" stroke-width="2"/>
+          <path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="#7a9e7e" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Young People</h3>
+        <p>Half of all mental disorders begin before age 14. Adolescents face academic pressure, social media exposure, and identity challenges without adequate support.</p>
+      </div>
+      <div class="vuln-card">
+        <svg class="vuln-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" stroke="#b5785a" stroke-width="2"/>
+          <path d="M24 14v10l6 6" stroke="#b5785a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Women</h3>
+        <p>Women are disproportionately affected by depression and anxiety, facing gender-based violence, unequal caregiving burdens, and economic insecurity.</p>
+      </div>
+      <div class="vuln-card">
+        <svg class="vuln-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 36l10-12 8 8 8-16 10 20" stroke="#4a7c6f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Conflict Zones</h3>
+        <p>1 in 5 people in post-conflict zones lives with a mental health condition. Displacement and trauma create impossible burdens on broken systems.</p>
+      </div>
+      <div class="vuln-card">
+        <svg class="vuln-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="20" width="32" height="24" rx="2" stroke="#7a9e7e" stroke-width="2"/>
+          <path d="M16 20V14a8 8 0 0116 0v6" stroke="#7a9e7e" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Low-Income Communities</h3>
+        <p>Poverty amplifies every mental health risk while simultaneously closing the door to care — a compounding, inescapable trap for millions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gap-section" id="gap">
+    <p class="section-eyebrow">The Data We Cannot Ignore</p>
+    <h2>The treatment<br/><em>gap</em></h2>
+    <div class="gap-bars" id="barContainer">
+      <div class="bar-row">
+        <span class="bar-label">Untreated (low-income)</span>
+        <div class="bar-track"><div class="bar-fill red" data-width="75"></div></div>
+        <span class="bar-pct red">75%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Untreated (high-income)</span>
+        <div class="bar-track"><div class="bar-fill clay" data-width="55"></div></div>
+        <span class="bar-pct clay">55%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Health budget: mental health</span>
+        <div class="bar-track"><div class="bar-fill mist" data-width="2"></div></div>
+        <span class="bar-pct" style="color:rgba(214,207,196,0.8)">2%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Receive adequate care</span>
+        <div class="bar-track"><div class="bar-fill sage" data-width="30"></div></div>
+        <span class="bar-pct">30%</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote-section">
+    <blockquote>"There is no health without mental health."</blockquote>
+    <p class="quote-attr">— World Health Organization</p>
+  </div>
+
+  <section class="solutions" id="solutions">
+    <p class="section-eyebrow">A Path Forward</p>
+    <h2>What <em>actually</em> helps</h2>
+    <div class="solutions-grid">
+      <div class="sol-card"><div class="sol-num">01</div><h3>Early Intervention</h3><p>School-based programs, community screenings, and peer support systems can identify disorders long before they become crises — at a fraction of the cost.</p></div>
+      <div class="sol-card"><div class="sol-num">02</div><h3>Destigmatization</h3><p>Public education campaigns, media representation, and cultural conversations normalize help-seeking. Stigma is the most powerful barrier — and it can be dismantled.</p></div>
+      <div class="sol-card"><div class="sol-num">03</div><h3>Task-Shifting</h3><p>Training teachers, community workers, and lay counselors to deliver evidence-based support dramatically expands reach in areas with few trained professionals.</p></div>
+      <div class="sol-card"><div class="sol-num">04</div><h3>Digital Mental Health</h3><p>Apps, teletherapy, and AI-assisted tools bring scalable, affordable support to under-served populations — bridging geographic and economic gaps in access.</p></div>
+      <div class="sol-card"><div class="sol-num">05</div><h3>Policy Integration</h3><p>Treating mental health as equal to physical health in law, funding, and insurance coverage is the systemic change that makes everything else possible.</p></div>
+      <div class="sol-card"><div class="sol-num">06</div><h3>Community Support</h3><p>Peer-led groups, safe spaces, and social prescribing build the human connections that are foundational to recovery — impossible to replicate by medication alone.</p></div>
+    </div>
+  </section>
+
+  <section class="action" id="act">
+    <p class="section-eyebrow">You Can Help</p>
+    <h2>Turn awareness<br/> into <em>action</em></h2>
+    <div class="action-grid">
+      <div class="action-item">
+        <div class="action-icon-wrap">🗣</div>
+        <div><h3>Talk About It</h3><p>Open conversations with friends and family reduce stigma one relationship at a time. You don't need to have answers — just listen without judgment.</p></div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon-wrap">📚</div>
+        <div><h3>Educate Yourself</h3><p>Understanding the signs of anxiety, depression, and burnout helps you support others and recognize struggles in yourself before they escalate.</p></div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon-wrap">💚</div>
+        <div><h3>Support Organisations</h3><p>Donate to or volunteer with mental health charities working in your community and in under-resourced regions globally. Every contribution multiplies.</p></div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon-wrap">✍️</div>
+        <div><h3>Advocate for Policy</h3><p>Contact your representatives, sign petitions, and vote for leaders who prioritize mental health funding and equitable access to care.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="helpline-banner">
+    <strong>If you or someone you know is in crisis</strong>
+    <p>Contact your local emergency services or a crisis helpline immediately. In India: iCall — <strong>9152987821</strong>. International resources available at <strong>iasp.info/resources/Crisis_Centres</strong>. You are not alone.</p>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">Mind<span style="color:var(--sage)">Matters</span></a>
+        <p>A global awareness initiative dedicated to advancing mental health literacy, reducing stigma, and advocating for equitable access to care for all people everywhere.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#crisis">The Crisis</a></li>
+          <li><a href="#vulnerable">Who's at Risk</a></li>
+          <li><a href="#gap">Treatment Gap</a></li>
+          <li><a href="#solutions">Solutions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://www.who.int/health-topics/mental-health" target="_blank">WHO Mental Health</a></li>
+          <li><a href="https://www.mentalhealthforum.net" target="_blank">Mental Health Forum</a></li>
+          <li><a href="https://iasp.info" target="_blank">IASP Crisis Centres</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Act</h4>
+        <ul>
+          <li><a href="#act">Take Action</a></li>
+          <li><a href="#">Share This Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MindMatters. For awareness purposes.</span>
+      <span>Mental health is a human right.</span>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.stat-item, .vuln-card, .sol-card').forEach(el => observer.observe(el));
+    document.querySelectorAll('.vuln-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.1}s`);
+    document.querySelectorAll('.sol-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.08}s`);
+    document.querySelectorAll('.stat-item').forEach((c, i) => c.style.transitionDelay = `${i * 0.12}s`);
+
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.bar-fill').forEach(bar => bar.style.width = bar.dataset.width + '%');
+          barObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const barContainer = document.getElementById('barContainer');
+    if (barContainer) barObserver.observe(barContainer);
+  </script>
+</body>
+</html>
